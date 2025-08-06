@@ -1,24 +1,30 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import {Search} from "./components/search";
+import {LoginForm} from "./components/form";
+import {API} from "./components/api";
+import {Greeting} from "./components/basic";
+import {Counter} from "./components/stateMgmt";
+import {ThemeButton, ThemeProvider} from "./components/context";
+import {WindowDisplay} from "./components/customeHook";
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+        <Greeting name={"Victor"} age={27} />
+        <hr/>
+        <Counter />
+        <hr/>
+        <LoginForm />
+        <hr />
+        <Search />
+        <hr/>
+        <API />
+        <hr/>
+        <ThemeProvider>
+            <ThemeButton />
+        </ThemeProvider>
+        <hr/>
+        <WindowDisplay />
     </div>
   );
 }
